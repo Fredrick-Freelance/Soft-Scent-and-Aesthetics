@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soft Scent and Aesthetic — Home Fragrance, Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #120e0b;
+    --surface: #1c1611;
+    --surface-alt: #241c15;
+    --line: #33291d;
+    --gold: #b98d4e;
+    --gold-soft: #8c6a3c;
+    --gold-bright: #d3ac72;
+    --ivory: #ede6d8;
+    --muted: #9c8f7c;
+    --wine: #6e2b2b;
+    --wine-bright: #8f3b3b;
+    --radius: 2px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  img, svg{ display: block; max-width: 100%; }
+
+  :focus-visible{
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .eyebrow{
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 0;
+    transition: background 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+    border-bottom: 1px solid transparent;
+  }
+  header.is-scrolled{
+    background: rgba(18,14,11,0.92);
+    backdrop-filter: blur(10px);
+    padding: 14px 0;
+    border-color: var(--line);
+  }
+  header .wrap{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark{ width: 30px; height: 30px; flex-shrink: 0; }
+  .brand-name{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+  nav.primary-nav{ display: flex; align-items: center; gap: 36px; }
+  nav.primary-nav a.nav-link{
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.25s ease;
+  }
+  nav.primary-nav a.nav-link:hover{ color: var(--ivory); }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-gold{ background: var(--gold); color: #17110b; }
+  .btn-gold:hover{ background: var(--gold-bright); transform: translateY(-1px); }
+  .btn-ghost{ border-color: var(--line); color: var(--ivory); }
+  .btn-ghost:hover{ border-color: var(--gold); color: var(--gold-bright); }
+  .btn-small{ padding: 9px 18px; font-size: 12px; }
+
+  .menu-toggle{
+    display: none;
+    background: none; border: none; color: var(--ivory);
+    width: 36px; height: 36px;
+    cursor: pointer;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    padding: 168px 0 96px;
+    overflow: hidden;
+  }
+  .hero .wrap{
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-copy .eyebrow{ margin-bottom: 20px; display: block; }
+  .hero-copy h1{
+    font-size: clamp(36px, 4.6vw, 58px);
+    line-height: 1.08;
+    color: var(--ivory);
+    max-width: 15ch;
+  }
+  .hero-copy h1 em{
+    font-style: italic;
+    color: var(--gold-bright);
+  }
+  .hero-copy p.lede{
+    margin-top: 24px;
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .hero-actions{
+    margin-top: 36px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual{
+    position: relative;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .glow{
+    position: absolute;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(185,141,78,0.28) 0%, rgba(185,141,78,0.08) 45%, transparent 72%);
+    filter: blur(6px);
+    animation: drift 9s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%, 100%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(10px,-14px) scale(1.04); }
+  }
+  .bottle-illustration{ position: relative; width: 190px; z-index: 2; }
+  .bottle-illustration .mist{
+    animation: rise 6s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  @keyframes rise{
+    0%{ opacity: 0.15; transform: translateY(6px) scaleY(0.9); }
+    50%{ opacity: 0.55; transform: translateY(-6px) scaleY(1.05); }
+    100%{ opacity: 0.15; transform: translateY(6px) scaleY(0.9); }
+  }
+
+  .wave-divider{ display: block; width: 100%; height: auto; color: var(--line); }
+
+  /* ---------- Category strip ---------- */
+  .cat-strip{
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(18,14,11,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .cat-strip .wrap{
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cat-strip .wrap::-webkit-scrollbar{ display: none; }
+  .chip{
+    flex-shrink: 0;
+    padding: 9px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Inter', sans-serif;
+  }
+  .chip:hover{ color: var(--ivory); border-color: var(--gold-soft); }
+  .chip.is-active{
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #17110b;
+    font-weight: 600;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{ padding: 96px 0; }
+  .section-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+  .section-head h2{
+    font-size: clamp(28px, 3vw, 38px);
+    color: var(--ivory);
+  }
+  .section-head p{
+    color: var(--muted);
+    max-width: 40ch;
+    font-size: 15px;
+  }
+
+  /* ---------- Product grid ---------- */
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .card{
+    background: var(--surface);
+    padding: 40px 32px;
+    transition: background 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+  }
+  .card:hover{ background: var(--surface-alt); }
+  .card.is-hidden{
+    display: none;
+  }
+  .card-icon{ width: 52px; height: 52px; color: var(--gold); margin-bottom: 28px; }
+  .card-tag{
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .card h3{
+    font-size: 20px;
+    color: var(--ivory);
+    font-weight: 500;
+  }
+  .card p.desc{
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 10px;
+    flex-grow: 1;
+  }
+  .card-foot{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .card-price{ font-family: 'Fraunces', serif; font-size: 16px; color: var(--gold-bright); }
+  .card-link{ font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .card:hover .card-link{ color: var(--gold-bright); }
+
+  /* ---------- About ---------- */
+  .about .wrap{
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .about-visual{
+    position: relative;
+    aspect-ratio: 4/5;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(185,141,78,0.14), transparent 55%),
+      radial-gradient(circle at 75% 80%, rgba(110,43,43,0.18), transparent 55%);
+  }
+  .about-copy p{ color: var(--muted); font-size: 16px; margin-top: 20px; max-width: 50ch; }
+  .about-copy .display{ font-size: clamp(24px, 2.6vw, 32px); color: var(--ivory); line-height: 1.35; font-style: italic; max-width: 16ch; }
+
+  .feature-list{
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .feature-list .feature{ border-top: 1px solid var(--line); padding-top: 18px; }
+  .feature h4{ font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500; color: var(--ivory); }
+  .feature p{ font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  .cta-band h2{
+    font-size: clamp(28px, 4vw, 44px);
+    max-width: 18ch;
+    margin: 0 auto;
+  }
+  .cta-band p{ color: var(--muted); margin-top: 18px; max-width: 46ch; margin-left: auto; margin-right: auto; }
+  .cta-band .hero-actions{ justify-content: center; margin-top: 34px; }
+
+  /* ---------- Footer ---------- */
+  footer{ padding: 64px 0 40px; }
+  footer .wrap{
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr 0.7fr 0.7fr;
+    gap: 40px;
+  }
+  footer .brand-name{ font-size: 20px; }
+  footer p.tag{ color: var(--muted); font-size: 14px; margin-top: 14px; max-width: 30ch; }
+  footer h5{
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  footer ul{ list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  footer ul a{ color: var(--muted); font-size: 14px; transition: color 0.25s ease; }
+  footer ul a:hover{ color: var(--gold-bright); }
+  .foot-bottom{
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .float-order{
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: #17110b;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .float-order:hover{ background: var(--gold-bright); transform: translateY(-2px); }
+  .float-order svg{ width: 18px; height: 18px; }
+
+  /* ---------- Reveal ---------- */
+  .reveal{ opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.is-visible{ opacity: 1; transform: translateY(0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px){
+    nav.primary-nav{
+      position: fixed;
+      top: 0; right: 0;
+      height: 100vh;
+      width: min(320px, 82vw);
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 28px;
+      padding: 0 40px;
+      transform: translateX(100%);
+      transition: transform 0.4s ease;
+    }
+    nav.primary-nav.is-open{ transform: translateX(0); }
+    nav.primary-nav a.nav-link{ font-size: 17px; }
+    .menu-toggle{ display: block; }
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .hero-visual{ order: -1; height: 260px; }
+    .grid{ grid-template-columns: repeat(2, 1fr); }
+    .about .wrap{ grid-template-columns: 1fr; }
+    .feature-list{ grid-template-columns: 1fr; }
+    footer .wrap{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 540px){
+    .wrap{ padding: 0 20px; }
+    .grid{ grid-template-columns: 1fr; }
+    .hero{ padding: 140px 0 72px; }
+    footer .wrap{ grid-template-columns: 1fr; }
+    .float-order span{ display: none; }
+    .float-order{ padding: 14px; border-radius: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2C10 6 10 12 16 16C22 20 22 26 16 30C22 26 22 20 16 16C10 12 10 6 16 2Z" stroke="#b98d4e" stroke-width="1.4"/>
+        <circle cx="16" cy="9" r="1.6" fill="#b98d4e"/>
+        <circle cx="16" cy="23" r="1.6" fill="#b98d4e"/>
+      </svg>
+      <span class="brand-name">Soft Scent &amp; Aesthetic</span>
+    </a>
+    <nav class="primary-nav" id="primary-nav">
+      <a class="nav-link" href="#collection">Collection</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="btn btn-gold btn-small" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Home Fragrance &amp; Aesthetic Objects — Lagos</span>
+        <h1>Elevating your body and home with <em>scent</em> and style.</h1>
+        <p class="lede">A curated edit of perfumes, diffusers, candles and considered objects — chosen for how a room feels once you've left it.</p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn btn-gold">View the collection</a>
+          <a href="https://wa.me/2340000000000" target="_blank" rel="noopener" class="btn btn-ghost">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="glow" aria-hidden="true"></div>
+        <svg class="bottle-illustration" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g class="mist">
+            <path d="M60 10 C50 20, 70 30, 60 40" stroke="#b98d4e" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M48 6 C40 16, 56 24, 48 34" stroke="#b98d4e" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+            <path d="M74 8 C66 18, 82 26, 74 36" stroke="#b98d4e" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+          </g>
+          <rect x="44" y="48" width="32" height="14" rx="2" stroke="#d3ac72" stroke-width="1.4"/>
+          <path d="M50 48 L50 40 C50 36 54 34 60 34 C66 34 70 36 70 40 L70 48" stroke="#d3ac72" stroke-width="1.4"/>
+          <path d="M32 62 C32 58 36 56 60 56 C84 56 88 58 88 62 L92 176 C92 184 84 190 60 190 C36 190 28 184 28 176 Z" stroke="#d3ac72" stroke-width="1.4"/>
+          <line x1="28" y1="96" x2="92" y2="96" stroke="#8c6a3c" stroke-width="1"/>
+          <line x1="30" y1="150" x2="90" y2="150" stroke="#8c6a3c" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+    <svg class="wave-divider" viewBox="0 0 1180 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 C 200 60, 400 0, 590 30 C 780 60, 980 0, 1180 30" stroke="currentColor" stroke-width="1" fill="none"/>
+    </svg>
+  </section>
+
+  <div class="cat-strip" id="cat-strip">
+    <div class="wrap">
+      <button class="chip is-active" data-filter="all">All pieces</button>
+      <button class="chip" data-filter="perfume-under">Perfume — under ₦50k</button>
+      <button class="chip" data-filter="perfume-over">Perfume — over ₦50k</button>
+      <button class="chip" data-filter="diffuser">House diffusers</button>
+      <button class="chip" data-filter="light">Light objects</button>
+      <button class="chip" data-filter="candle">Candles</button>
+    </div>
+  </div>
+
+  <section id="collection">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The Collection</span>
+          <h2 style="margin-top:12px;">Six categories, chosen deliberately.</h2>
+        </div>
+        <p>Everything here is available to order directly — filter by what you're furnishing, or browse the full edit.</p>
+      </div>
+
+      <div class="grid">
+
+        <div class="card reveal" data-category="perfume-under">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><path d="M20 10h8v6h-8z" stroke="currentColor" stroke-width="1.3"/><path d="M16 16h16l3 24c0 3-4 5-11 5s-11-2-11-5z" stroke="currentColor" stroke-width="1.3"/><line x1="16" y1="28" x2="32" y2="28" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="card-tag">Perfume · Under ₦50k</span>
+          <h3>Amber Dusk EDP</h3>
+          <p class="desc">Warm amber and sandalwood, 50ml. An everyday signature scent with quiet projection.</p>
+          <div class="card-foot">
+            <span class="card-price">₦38,000</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-category="perfume-under">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><path d="M20 10h8v6h-8z" stroke="currentColor" stroke-width="1.3"/><path d="M16 16h16l3 24c0 3-4 5-11 5s-11-2-11-5z" stroke="currentColor" stroke-width="1.3"/><line x1="16" y1="28" x2="32" y2="28" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="card-tag">Perfume · Under ₦50k</span>
+          <h3>Bloom &amp; Bergamot</h3>
+          <p class="desc">A bright citrus-floral opening that settles into soft musk. 50ml.</p>
+          <div class="card-foot">
+            <span class="card-price">₦29,500</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-category="perfume-over">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><rect x="15" y="14" width="18" height="26" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M20 14v-4c0-2 2-3 4-3s4 1 4 3v4" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span class="card-tag">Perfume · Over ₦50k</span>
+          <h3>Rouge Oud Intense</h3>
+          <p class="desc">Deep oud, rose and dark spice. An evening piece with real longevity. 100ml.</p>
+          <div class="card-foot">
+            <span class="card-price">₦86,000</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-category="perfume-over">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><rect x="15" y="14" width="18" height="26" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M20 14v-4c0-2 2-3 4-3s4 1 4 3v4" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span class="card-tag">Perfume · Over ₦50k</span>
+          <h3>Noir de Cuir</h3>
+          <p class="desc">Leather, vetiver and smoked vanilla. Understated and long-lasting. 100ml.</p>
+          <div class="card-foot">
+            <span class="card-price">₦74,500</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-category="diffuser">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><rect x="12" y="26" width="24" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M18 26V18c0-4 3-7 6-7s6 3 6 7v8" stroke="currentColor" stroke-width="1.3"/><line x1="20" y1="14" x2="20" y2="10" stroke="currentColor" stroke-width="1"/><line x1="28" y1="14" x2="28" y2="10" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="card-tag">House Diffuser</span>
+          <h3>Mist Column</h3>
+          <p class="desc">Ultrasonic diffuser with a slow colour-cycle light and silent operation.</p>
+          <div class="card-foot">
+            <span class="card-price">₦22,000</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-category="light">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="20" r="9" stroke="currentColor" stroke-width="1.3"/><line x1="24" y1="29" x2="24" y2="38" stroke="currentColor" stroke-width="1.3"/><line x1="18" y1="38" x2="30" y2="38" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span class="card-tag">Light Object</span>
+          <h3>Companion Figures</h3>
+          <p class="desc">Set of three soft-glow figures for a shelf or bedside — battery powered.</p>
+          <div class="card-foot">
+            <span class="card-price">₦15,500</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-category="candle">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><path d="M24 8c2 3 3 5 0 8s-2 5 0 7" stroke="currentColor" stroke-width="1.3"/><path d="M16 20h16v18a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span class="card-tag">Candle</span>
+          <h3>Figural Candle — Embrace</h3>
+          <p class="desc">Hand-poured soy wax in a sculpted ceramic form. Burns 40+ hours.</p>
+          <div class="card-foot">
+            <span class="card-price">₦18,000</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-category="candle">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><path d="M24 8c2 3 3 5 0 8s-2 5 0 7" stroke="currentColor" stroke-width="1.3"/><path d="M16 20h16v18a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span class="card-tag">Candle</span>
+          <h3>Amber &amp; Oakmoss Jar</h3>
+          <p class="desc">A grounding, woody scent in a reusable glass jar. Burns 45+ hours.</p>
+          <div class="card-foot">
+            <span class="card-price">₦14,000</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+        <div class="card reveal" data-category="diffuser">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><rect x="12" y="26" width="24" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M18 26V18c0-4 3-7 6-7s6 3 6 7v8" stroke="currentColor" stroke-width="1.3"/><line x1="20" y1="14" x2="20" y2="10" stroke="currentColor" stroke-width="1"/><line x1="28" y1="14" x2="28" y2="10" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="card-tag">House Diffuser</span>
+          <h3>Reed &amp; Rattan Set</h3>
+          <p class="desc">No-flame fragrance diffusion for living rooms and entryways. 200ml.</p>
+          <div class="card-foot">
+            <span class="card-price">₦16,500</span>
+            <a class="card-link" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Enquire →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-visual reveal" aria-hidden="true">
+        <svg width="70%" viewBox="0 0 120 200" fill="none">
+          <path d="M60 10 C50 20, 70 30, 60 40" stroke="#b98d4e" stroke-width="1"/>
+          <rect x="44" y="48" width="32" height="14" rx="2" stroke="#d3ac72" stroke-width="1"/>
+          <path d="M32 62 C32 58 36 56 60 56 C84 56 88 58 88 62 L92 176 C92 184 84 190 60 190 C36 190 28 184 28 176 Z" stroke="#d3ac72" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">The Studio</span>
+        <p class="display" style="margin-top:16px;">We choose scent the way a stylist chooses fabric — for how it sits against real life.</p>
+        <p>Soft Scent and Aesthetic began as a small personal edit of perfumes and home pieces, shared first with friends and then further afield. Every item is selected, tested and re-ordered by hand — nothing sits on the list because it's trending.</p>
+        <div class="feature-list">
+          <div class="feature">
+            <h4>Hand-selected</h4>
+            <p>Every piece is worn or burned before it's listed.</p>
+          </div>
+          <div class="feature">
+            <h4>Delivered nationwide</h4>
+            <p>Dispatched from Lagos, tracked door to door.</p>
+          </div>
+          <div class="feature">
+            <h4>Direct to a person</h4>
+            <p>Order and ask questions straight on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact">
+    <div class="wrap reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2 style="margin-top:16px;">Have a scent in mind, or need a gift sorted?</h2>
+      <p>Message the studio directly — most orders are confirmed within the hour.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/2340000000000" target="_blank" rel="noopener" class="btn btn-gold">Message on WhatsApp</a>
+        <a href="#collection" class="btn btn-ghost">Browse the collection</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="brand-name display" style="font-style: italic;">Soft Scent &amp; Aesthetic</span>
+      <p class="tag">Elevating your body and home with scent and style. Based in Lagos, shipping nationwide.</p>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#collection">Perfumes</a></li>
+        <li><a href="#collection">Diffusers</a></li>
+        <li><a href="#collection">Candles</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Studio</h5>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Reach us</h5>
+      <ul>
+        <li><a href="https://wa.me/2340000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Soft Scent and Aesthetic. All rights reserved.</span>
+    <span>Lagos, Nigeria</span>
+  </div>
+</footer>
+
+<a class="float-order" href="https://wa.me/2340000000000" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.87.51 3.63 1.4 5.14L2 22l4.99-1.31A9.96 9.96 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.61 0-3.13-.44-4.44-1.2l-.32-.19-3.02.79.8-2.94-.2-.31A7.94 7.94 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/></svg>
+  <span>Order on WhatsApp</span>
+</a>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const primaryNav = document.getElementById('primary-nav');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = primaryNav.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  primaryNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      primaryNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', false);
+    });
+  });
+
+  // Category filter
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.card');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      const filter = chip.dataset.filter;
+      cards.forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  }
+</script>
+
+</body>
+</html>
